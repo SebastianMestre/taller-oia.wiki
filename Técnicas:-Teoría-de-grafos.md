@@ -218,7 +218,7 @@ bool operator< (arista a, arista b) {
 }
 
 // devuelve las aristas del arbol recubridor minimo
-vector<arista> kruskal(vector<arista> const& grafo) {
+vector<arista> kruskal(vector<arista> grafo) {
 
   vector<arista> arbol;
 
