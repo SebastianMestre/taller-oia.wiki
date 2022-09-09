@@ -207,7 +207,7 @@ Para hacerlo usamos el algoritmo de Kruskal
 
 La idea es simple: iteramos por las aristas de menor a mayor peso. Si una arista conecta nodos que todavia no están conectados, la agregamos al arbol. Caso contrario, la ignoramos.
 
-Para hacer esos chequeos de "están conectados o no", usamos [union find](https://github.com/SebastianMestre/taller-oia/wiki/T%C3%A9cnicas-(ED):-Union-Find)
+Para hacer esos chequeos de "están conectados o no", usamos [union find](https://github.com/SebastianMestre/taller-oia/wiki/T%C3%A9cnicas:-Union-find-(estructura-de-datos))
 
 ```c++
 struct arista { int u, v, peso; };
