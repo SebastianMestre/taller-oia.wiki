@@ -7,7 +7,11 @@ Se dió una clase virtual el 1ro de Septiembre de 2022.
 
 # Definiciones
 
-vertices, aristas, grafo dirigido, paralelas, bucles, antiparalelas, subgrafo (recubridor), grafo simple, grafo ponderado, caminos (dirigidos), ciclos (dirigidos), longitud, distancia, grado, conectividad, alcanzabilididad, componentes (fuertemente) conexas, cota sobre aristas
+> TODO: grafo dirigido, paralelas, bucles, antiparalelas, grafo simple, grafo ponderado, caminos (dirigidos), ciclos (dirigidos), longitud, distancia, grado, conectividad, alcanzabilididad, componentes (fuertemente) conexas, cota sobre aristas
+
+- Un grafo es un objeto matemático compuesto de vertices (puntitos) y aristas (lineas que conectan vértices).
+- Un grafo es subgrafo de otro cuando se puede obtener borrando algunos vertices y algunas aristas.
+- Un subgrafo es recubridor si se puede obtener sin borrar vértices.
 
 ## Árboles
 
@@ -154,3 +158,85 @@ for (int u = 0; u < N; ++u) {
     }
 }
 ```
+
+## Árboles recubridores
+
+Un árbol recubridor es un subgrafo recubridor que es árbol.
+
+Muchos problemas son más fáciles de resolver sobre árboles que sobre grafos generales. Algunas veces, para resolver un problema alcanza con resolverlo para algun subarbol recubridor particular.
+
+Veamos algunos algoritmos para construir arboles recubridores interesantes.
+
+### DFS-tree
+
+Al hacer un DFS, en el momento que agregamos un vértice a la pila (o hacemos la llamada recursiva, en la implementación recursiva), "recorremos" algunas aristas. Estas aristas, junto a los vertices que visitamos, forman un árbol llamado DFS-tree.
+
+Si tomamos las aristas como dirigidas, este arbol queda enraizado en el vertice inicial del recorrido.
+
+> TO-DO: propiedades, problemas
+
+```c++
+struct arista { int u, v;
+vector<arista> dfs_tree;
+
+bool visitado[MAXN];
+void dfs(int s) {
+  stack<int> b;
+  b.push(s);
+  visitado[s] = true;
+  while (!b.empty()) {
+    int u = b.top(); b.pop();
+    for (int v : grafo[u]) {
+      if (visitado[v]) continue;  
+      b.push(v);
+      visitado[v] = true;
+
+      dfs_tree.push_back({u, v});    // ***
+    }
+  }
+}
+```
+
+Se puede hacer algo análogo con el recorrido BFS y el de Dijkstra, pero los arboles que quedan no tienen tantas aplicaciones como el DFS-tree.
+
+### Kruskal
+
+En un grafo ponderado es fácil armar el arbol recubridor de peso minimo (referido a la suma de todas sus aristas). A este lo llamamos arbol recubridor mínimo (ing. Minimum Spanning Tree).
+
+Para hacerlo usamos el algoritmo de Kruskal
+
+La idea es simple: iteramos por las aristas de menor a mayor peso. Si una arista conecta nodos que todavia no están conectados, la agregamos al arbol. Caso contrario, la ignoramos.
+
+Para hacer esos chequeos de "están conectados o no", usamos [union find](https://github.com/SebastianMestre/taller-oia/wiki/T%C3%A9cnicas-(ED):-Union-Find)
+
+```c++
+struct arista { int u, v, peso; };
+
+// esto hace que sort sepa como ordenar aristas
+bool operator< (arista a, arista b) {
+  return a.peso < b.peso;
+}
+
+// devuelve las aristas del arbol recubridor minimo
+vector<arista> kruskal(vector<arista> const& grafo) {
+
+  vector<arista> arbol;
+
+  uf_init(); // inicializo el union-find
+
+  sort(grafo.begin(), grafo.end());
+
+  for (arista e : grafo) {
+    if (uf_conn(e.u, e.v)) continue; // si no conecta nada nuevo, la ignoro
+
+    arbol.push_back(e);
+    uf_join(e.u, e.v); // le aviso al union-find que u y v están conectados
+  }
+
+  return arbol;
+}
+```
+
+# Prim
+
+> TO-DO
