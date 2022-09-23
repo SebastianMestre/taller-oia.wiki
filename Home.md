@@ -20,6 +20,8 @@ Al hablar sobre usar la consola, se presupone un entorno basado en Linux.
 - [uHunt](https://uhunt.onlinejudge.org/id/339) - Lista de problemas educativos (en inglés)
 - [Competitive Programming](https://cpbook.net/) - Libro pago sobre programación competitiva (en inglés, con traducción al español)
 - [Codeforces](https://codeforces.com/) - Sitio para competir, charlar, y practicar (en inglés)
+- [Canal elsantodel90](https://www.youtube.com/c/Agust%C3%ADnSantiagoGuti%C3%A9rrezelsantodel90) - Canal de YouTube sobre programación competitiva (Agustín Santiago Gutiérrez)
+- [Canal OIA UNLaM](https://www.youtube.com/c/OIAUNLaM) - Canal de YouTube sobre programación competitiva (Universidad de La Matanza)
 
 ## Puntaje
 
