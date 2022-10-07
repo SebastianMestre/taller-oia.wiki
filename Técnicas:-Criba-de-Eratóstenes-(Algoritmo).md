@@ -13,4 +13,8 @@ void init_criba() {
     }
   }
 }
+
+bool es_primo(int x) {
+  return !criba[x];
+}
 ```
