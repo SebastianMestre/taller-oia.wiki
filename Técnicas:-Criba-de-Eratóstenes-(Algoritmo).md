@@ -152,3 +152,15 @@ int menor_divisor_no_trivial(int x) {
   return criba[x];
 }
 ```
+
+# Para calcular el mayor divisor no trivial
+
+**Observacion:** Si p es el mayor divisor no trivial de x y q es el menor, entonces p*q=x
+
+Osea, podemos usar las funciones de la sección anterior.
+
+```c++
+int mayor_divisor_no_trivial(int x) {
+  return x / menor_divisor_no_trivial(x);
+}
+```
