@@ -33,7 +33,7 @@ Asique la cantidad total de iteraciones es aproximadamente `n*ln(n)`. Osea, la c
 
 # Para buscar primos
 
-Una aplicación común de la criba es buscar números primos.
+Una aplicación común de la criba es buscar números primos. (Esto es lo que explica el articulo de Wikipedia, asique si no está clara esta sección, puede servir revisarlo)
 
 **Observacion:** un número es primo si tiene exactamente 2 divisores.
 
