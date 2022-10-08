@@ -2,7 +2,7 @@ La [criba de Eratóstenes (Wikipedia)](https://es.wikipedia.org/wiki/Criba_de_Er
 
 El algoritmo se basa en que es más fácil encontrar los múltiplos de un número que sus divisores.
 
-Si iteramos por los multiplos "x" de un numero "p", sabemos que "p" es divisor de "x" y lo podemos insertar en la lista de divisores de "x".
+Si iteramos por los multiplos "x" de un numero "p", entonces sabemos que "p" es divisor de "x" y lo podemos insertar en la lista de divisores de "x".
 
 Luego de completar este proceso para todos los valores posibles de "p", cada numero tendrá todos sus divisores.
 
