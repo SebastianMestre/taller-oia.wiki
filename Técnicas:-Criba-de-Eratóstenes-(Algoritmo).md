@@ -17,6 +17,10 @@ void init_criba() {
 
     // itero por los multiplos de p
     for (int x = 0; x < MAXN; x += p) {
+
+      // x es multiplo de p
+      // por lo tanto p es divisor de x
+      // asique lo agrego a la lista de divisores
       criba[x].push_back(p);
     }
   }
