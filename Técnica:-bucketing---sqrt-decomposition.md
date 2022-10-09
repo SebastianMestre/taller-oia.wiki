@@ -12,10 +12,10 @@ Para responder consultas en rango rápidamente, podemos precalcular la respuesta
 
 ```c++
 int n;
-const int MAXN_REAL = 200000;
-const int K = 1e3;
-const int BUCKETS = MAXN_REAL / K + 1;
-const int MAXN = K * BUCKETS;
+int const MAXN_REAL = 200000;
+int const K = 1e3;
+int const BUCKETS = MAXN_REAL / K + 1;
+int const MAXN = K * BUCKETS;
 
 int A[MAXN];
 ll B[BUCKETS];
