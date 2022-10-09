@@ -14,7 +14,7 @@ Solemos elegir aproximadamente `K = sqrt(N)`, así ambas operaciones quedan `O(s
 
 ```c++
 int const MAXN = 200000;
-int const K = 500; // aproximadamente sqrt(200000)
+int const K = 512; // aproximadamente sqrt(200000)
 int const BUCKETS = (MAXN + K - 1) / K;
 
 int A[MAXN];
