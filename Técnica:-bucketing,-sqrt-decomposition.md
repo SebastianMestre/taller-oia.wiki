@@ -13,14 +13,14 @@ Solemos elegir aproximadamente `K = sqrt(N)`, así ambas operaciones quedan `O(s
 ## Implementación de referencia
 
 ```c++
-int n;
-int const MAXN_REAL = 200000;
-int const K = 500;
-int const BUCKETS = MAXN_REAL / K + 1;
-int const MAXN = K * BUCKETS;
+int const MAXN = 200000;
+int const K = 500; // aproximadamente sqrt(200000)
+int const BUCKETS = (MAXN + K - 1) / K;
 
 int A[MAXN];
 ll B[BUCKETS];
+
+int n;
 
 void init() {
 	forn(i, BUCKETS) B[i] = 0;
