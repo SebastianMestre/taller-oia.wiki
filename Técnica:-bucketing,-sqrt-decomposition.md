@@ -6,14 +6,16 @@ Se dió una clase virtual el 6 de octubre de 2022
 
 ## Idea general
 
-Para responder consultas en rango rápidamente, podemos precalcular la respuesta para bloques de tamaño `K`. Luego, podemos calcular el resultado combinando a lo sumo `N/K` bloques.
+Para responder consultas en rango rápidamente, podemos precalcular la respuesta para bloques de tamaño `K`. Luego, podemos calcular el resultado combinando a lo sumo `N/K` bloques Tomando en cuenta las puntas, tenemos un algoritmo en `O(N/K + K)`. Si se modifica un valor, solo recalculamos el bloque al que pertenece en `O(K)`.
+
+Solemos elegir aproximadamente `K = sqrt(N)`, así ambas operaciones quedan `O(sqrt(N))`
 
 ## Implementación de referencia
 
 ```c++
 int n;
 int const MAXN_REAL = 200000;
-int const K = 1e3;
+int const K = 500;
 int const BUCKETS = MAXN_REAL / K + 1;
 int const MAXN = K * BUCKETS;
 
