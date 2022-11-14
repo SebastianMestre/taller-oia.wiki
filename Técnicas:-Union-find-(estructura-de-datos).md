@@ -12,15 +12,15 @@ El representante de un grupo es su propio representante directo.
 
 Para cada otro nodo del grupo, siguiendo cadenitas de representantes directos, eventualmente llegamos al representante del grupo.
 
+Para encontrar el representante de cualquier otro nodo, nos paramos en ese nodo y nos movemos al representante directo hasta llegar a un nodo que es su propio representante directo.
+
 Por ejemplo, si los nodos 1, 3 y 7 forman un grupo, podriamos tener la siguiente situacion.
 
 - el representante directo de 1 es 7
 - el representante directo de 7 es 3
 - el representante directo de 3 es 3 (si mismo)
 
-Para encontrar el representante de un nodo, nos paramos en ese nodo  y mientras no lleguemos a un nodo que es su propio representante, nos movemos al representante directo.
-
-Para encontrar el representante 1, comenzamos en 1, pasamos a 7, luego a 3 y terminamos.
+Entonces, para encontrar el representante de 1, comenzamos en 1, pasamos a 7, luego a 3 y terminamos.
 
 ```c++
 const int MAXN = 1000000;
