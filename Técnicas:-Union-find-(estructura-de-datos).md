@@ -10,8 +10,6 @@ Cada nodo tiene un "representante directo".
 
 El representante de un grupo es su propio representante directo.
 
-Para cada otro nodo del grupo, siguiendo cadenitas de representantes directos, eventualmente llegamos al representante del grupo.
-
 Para encontrar el representante de cualquier otro nodo, nos paramos en ese nodo y nos movemos al representante directo hasta llegar a un nodo que es su propio representante directo.
 
 Por ejemplo, si los nodos 1, 3 y 7 forman un grupo, podriamos tener la siguiente situacion.
