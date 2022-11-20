@@ -1,6 +1,8 @@
 
 # 🚧 Página en construcción 🚧
 
+# El Problema
+
 El problema de la mochila (mejor conocido como "knapsack problem") es uno de los más estudiados de la computación.
 
 En este problema nos dan un conjunto de objetos, cada uno con un peso y un valor. El objetivo es elegir algunos de esos objetos, maximizando el valor obtenido, sin que la suma de sus pesos supere un tope predeterminado (también parte de la entrada del problema).
@@ -14,7 +16,7 @@ Hay muchas variantes y las más conocidas están dadas por las respuestas a las 
 
 Veamos el caso en el que no se puede tomar el mismo objeto más de una vez, ni se pueden tomar objetos parcialmente. Aparte, tomemos cotas de N<=1000 y T<=100000.
 
-## Primer intento: DP recursiva
+# Primer intento: DP recursiva
 
 Un enfoque que podemos tomar para este problema es DP recursiva. Por ejemplo, lo podríamos implementar como muestra abajo.
 
@@ -51,7 +53,7 @@ int run_mochila() {
 
 Aunque esto funciona y tiene una complejidad aceptable, es probable que si enviamos esta solución a un juez online recibamos TLE (límite de tiempo excedido).
 
-## Segundo intento: DP iterativa
+# Segundo intento: DP iterativa
 
 Un parche que solemos aplicar cuando una DP recursiva es demasiado lenta, es convertirla a forma iterativa.
 
@@ -96,7 +98,7 @@ Segundo, las computadoras modernas están más optimizadas para acceder a memori
 - El prefetcher, que intenta predecir direcciones de memoria que se leeran en el futuro, y las guarda en la caché antes de tiempo.
 
 
-## Solución 1: Transponer la matriz
+# Solución 1: Transponer la matriz
 
 Si el problema es que cada acceso a memoria es muy lejano al anterior, lo que podemos hacer es acercarlos. Una forma de hacer esto es transponer la matriz (intercambiamos los indices). Con ese cambio, cada salto de `t` a `t+1` nos llevará a la siguiente posicion de la misma fila, y no a la misma posición de la siguiente fila.
 
@@ -123,7 +125,7 @@ Con este cambio bastante pavo (ordenar los datos para poder recorrer por filas),
 
 Suele ser muy fácil cambiar un programa que procesa por columnas a uno que procesa por filas, asique está bueno tener esto en cuenta.
 
-## Solución 2: Usar dos filas
+# Solución 2: Usar dos filas
 
 Otra solución distinta viene de observar tres cosas:
 
@@ -158,4 +160,41 @@ Evidentemente, este truco es más potente que el anterior (transponer la matriz)
 
 # Solución 3: Push DP
 
-> 🚧 Seccion en construccion 🚧
+> 🚧 Seccion en construcción 🚧
+
+En las soluciones con DP iterativa, recorremos la matriz juntando los valores necesarios para computar la posición actual. En cambio, podemos dar vuelta todas las relaciones, y por cada posición de la matriz "empujar" información hacia las posiciones que referenciarian la posición actual.
+
+Eso es, en vez de preguntar "¿que estados necesito para construir la solucion al actual?", preguntamos "¿para cuáles otros estados puedo construir soluciones a partir del actual?".
+
+El primer tipo de DP se denomina "pull DP", y el segundo "push DP".
+
+Veremos que la solución que venimos trabajando puede convertirse a estilo push, pero esto no es cierto en general. De la misma manera, hay DPs estilo push que no se pueden convertir a estilo pull. Desafortunadamente, encontrar esas push DP necesita una forma de pensar completamente distinta a la que venimos trabajando.
+
+```c++
+int dp[MAXT+1][MAXN+1];
+int run_mochila() {
+  dforr(i, 1, n+1) {
+    forn(t, T+1) {
+      dp[t][i-1] = max(dp[t][i-1], dp[t][i]);
+      if (t+peso[i] <= T)
+        dp[t+peso[i]][i-1] = max(dp[t+peso[i]][i-1], dp[t][i] + valor[i]));
+    }
+  }
+  return dp[T][0];
+}
+```
+
+> TODO: explicación
+
+```c++
+int dp[MAXT+1];
+int run_mochila() {
+  dforr(i, 1, n+1) {
+    dforn(t, T+1) {
+      if (t+peso[i] <= T)
+        dp[t+peso[i]] = max(dp[t+peso[i]], dp[t][i] + valor[i]));
+    }
+  }
+  return dp[T];
+}
+```
