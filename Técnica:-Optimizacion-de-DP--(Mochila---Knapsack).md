@@ -170,6 +170,8 @@ El primer tipo de DP se denomina "pull DP", y el segundo "push DP".
 
 Veremos que la solución que venimos trabajando puede convertirse a estilo push, pero esto no es cierto en general. De la misma manera, hay DPs estilo push que no se pueden convertir a estilo pull. Desafortunadamente, encontrar esas push DP necesita una forma de pensar completamente distinta a la que venimos trabajando.
 
+Algo notable de las soluciones basadas en push DP que suelen ser más cortas que la pull DP correspondiente.
+
 ```c++
 int dp[MAXT+1][MAXN+1];
 int run_mochila() {
@@ -189,12 +191,8 @@ int run_mochila() {
 ```c++
 int dp[MAXT+1];
 int run_mochila() {
-  dforr(i, 1, n+1) {
-    dforn(t, T+1) {
-      if (t+peso[i] <= T)
-        dp[t+peso[i]] = max(dp[t+peso[i]], dp[t][i] + valor[i]));
-    }
-  }
+  forn(i, n) dforn(t, T+1) if (t+peso[i] <= T)
+    dp[t+peso[i]] = max(dp[t+peso[i]], dp[t] + valor[i]));
   return dp[T];
 }
 ```
