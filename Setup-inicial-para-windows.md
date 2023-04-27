@@ -1,0 +1,57 @@
+Setup inicial para windows
+
+Instalar programas para compilar y correr C++
++  Instalar MYSYS2 corriendo el instalador disponible acá: https://www.msys2.org/ (foto)
++  Se crea una aplicación llamada "MYSYS2 UCRT64". Se puede encontrar escribiendo "UCRT64" en el menu de inicio (foto)
++  Abrir el programa. Se abre una terminal/consola (foto)
++  Correr "pacman -S --needed base-devel mingw-w64-x86_64-toolchain". Cuando pregunta si desea continuar, escribir "y" y Enter para confirmar (foto)
++  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version" (foto)
+
+Instalar y configurar VSCode
++  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/ (foto)
++  Instalar la extensión de C/C++ de Microsoft (Ctrl-Shift+X abre el buscador de extensiones) (foto)
++  Hacer Ctrl-Shift+P y escribir "settings.json" para abrir el archivo de configuración de VSCode (foto)
++  Agregar el siguiente bloque de código dentro de las llaves que encierran todo (y agregar una coma al final de la línea anterior):
+```
+    "terminal.integrated.profiles.windows": {
+      "MSYS2 UCRT": {
+        "path": "cmd.exe",
+        "args": [
+          "/c",
+          "C:\\msys64\\msys2_shell.cmd -defterm -here -no-start -ucrt64"
+        ]
+      }
+    }
+```
++  Su settings.json debería verse algo así (Ctrl-S para guardar el archivo): (foto)
+```
+    {
+      "workbench.startupEditor": "none",
+      "editor.minimap.enabled": false,
+      "editor.detectIndentation": false,
+      "security.workspace.trust.untrustedFiles": "open",
+      "explorer.confirmDragAndDrop": false,
+      "editor.fontSize": 16,
+      "editor.accessibilityPageSize": 12,
+      "editor.tabSize": 2,
+      "git.mergeEditor": false,
+      "workbench.iconTheme": "material-icon-theme",
+      "terminal.integrated.profiles.windows": {
+        "MSYS2 UCRT": {
+          "path": "cmd.exe",
+          "args": [
+            "/c",
+            "C:\\msys64\\msys2_shell.cmd -defterm -here -no-start -ucrt64"
+          ]
+        }
+      }
+    }
+```
++  Abrir una terminal (foto)
++  Debería aparecer la opción "MYSYS2 UCRT" (foto)
++  Voilá, deberían poder correr "g++ miprograma.cpp -o miprograma" y "./miprograma" para compilar y correr (foto)
+
+Ejemplo de un setup para codear:
++  Makefile: define compilar y banderas de compilación (flags) a usar
++  comp.sh:  script que compila y devuelve las primeras N lineas de error, e.g.: "./comp.sh main 10"
++  run.sh:   script que corre el ejecutable, usando un archivo como input, e.g.: "./run.sh: main input.txt"
