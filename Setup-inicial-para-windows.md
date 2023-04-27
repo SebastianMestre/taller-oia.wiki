@@ -1,8 +1,10 @@
 Setup inicial para windows
 
 Instalar programas para compilar y correr C++
-+  Instalar MYSYS2 corriendo el instalador disponible acá: https://www.msys2.org/ (foto)
-+  Se crea una aplicación llamada "MYSYS2 UCRT64". Se puede encontrar escribiendo "UCRT64" en el menu de inicio (foto)
+![1.png](https://user-images.githubusercontent.com/44166492/235012378-d57a5366-22d6-4ad9-b6f3-801e321c2785.png)
++  Instalar MYSYS2 corriendo el instalador disponible acá: https://www.msys2.org/
++  Se crea una aplicación llamada "MYSYS2 UCRT64". Se puede encontrar escribiendo "UCRT64" en el menu de inicio
+
 +  Abrir el programa. Se abre una terminal/consola (foto)
 +  Correr "pacman -S --needed base-devel mingw-w64-x86_64-toolchain". Cuando pregunta si desea continuar, escribir "y" y Enter para confirmar (foto)
 +  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version" (foto)
