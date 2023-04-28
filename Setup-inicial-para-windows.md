@@ -3,7 +3,7 @@
 +  Se crea una aplicación llamada "MYSYS2 UCRT64". Se puede encontrar escribiendo "UCRT64" en el menu de inicio
 ![1.png](https://user-images.githubusercontent.com/44166492/235012378-d57a5366-22d6-4ad9-b6f3-801e321c2785.png)
 +  Abrir el programa. Se abre una terminal/consola
-+  Correr `pacman -S --needed base-devel mingw-w64-x86_64-toolchain gdb`. Cuando pregunta si desea continuar, escribir "y" y Enter para confirmar
++  Correr `pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain`. Cuando pregunta si desea continuar, escribir "y" y Enter para confirmar
 ![2.png](https://user-images.githubusercontent.com/44166492/235012841-61fa4f9f-ed02-4e6d-a960-b7d57f8165d9.PNG)
 +  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version" (foto)
 
