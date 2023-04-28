@@ -5,7 +5,8 @@
 +  Abrir el programa. Se abre una terminal/consola
 +  Correr `pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain`. Cuando pregunta si desea continuar, escribir "y" y Enter para confirmar
 ![2.png](https://user-images.githubusercontent.com/44166492/235012841-61fa4f9f-ed02-4e6d-a960-b7d57f8165d9.PNG)
-+  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version" (foto)
++  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version"
+![2.png](https://user-images.githubusercontent.com/44166492/235025817-b22e6a67-41fa-44ff-9999-f09b46abbbb5.PNG)
 
 Instalar y configurar VSCode
 +  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/ (foto)
