@@ -9,8 +9,9 @@
 ![2.png](https://user-images.githubusercontent.com/44166492/235025817-b22e6a67-41fa-44ff-9999-f09b46abbbb5.PNG)
 
 Instalar y configurar VSCode
-+  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/ (foto)
-+  Instalar la extensión de C/C++ de Microsoft (Ctrl-Shift+X abre el buscador de extensiones) (foto)
++  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/
++  Instalar la extensión de C/C++ de Microsoft (Ctrl-Shift+X abre el buscador de extensiones)
+![4.png](https://user-images.githubusercontent.com/44166492/235027034-0f87d558-3c57-4016-bc86-ec148b7c0ef5.PNG)
 +  Hacer Ctrl-Shift+P y escribir "settings.json" para abrir el archivo de configuración de VSCode (foto)
 +  Agregar el siguiente bloque de código dentro de las llaves que encierran todo (y agregar una coma al final de la línea anterior):
 ```
