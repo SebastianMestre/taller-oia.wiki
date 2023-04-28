@@ -51,7 +51,8 @@
 ```
 +  Abrir una terminal
 ![5.png](https://user-images.githubusercontent.com/44166492/235028573-9bfca3b6-4d2b-4554-b8c9-1fd3d9c22b7d.png)
-+  Debería aparecer la opción "MYSYS2 UCRT" (foto)
++  Debería aparecer la opción "MYSYS2 UCRT"
+![6.png](https://user-images.githubusercontent.com/44166492/235028863-e51a3a43-d12b-4cf0-8de6-06637356bf8c.png)
 +  Voilá, deberían poder correr "g++ miprograma.cpp -o miprograma" y "./miprograma" para compilar y correr (foto)
 
 Ejemplo de un setup para codear:
