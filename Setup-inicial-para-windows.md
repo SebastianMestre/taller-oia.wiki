@@ -12,7 +12,7 @@ Instalar y configurar VSCode
 +  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/
 +  Instalar la extensión de C/C++ de Microsoft (Ctrl-Shift+X abre el buscador de extensiones)
 ![4.png](https://user-images.githubusercontent.com/44166492/235027034-0f87d558-3c57-4016-bc86-ec148b7c0ef5.PNG)
-+  Hacer Ctrl-Shift+P y escribir "settings.json" para abrir el archivo de configuración de VSCode (foto)
++  Hacer Ctrl-Shift+P y escribir "settings.json" para abrir el archivo de configuración de VSCode
 +  Agregar el siguiente bloque de código dentro de las llaves que encierran todo (y agregar una coma al final de la línea anterior):
 ```
     "terminal.integrated.profiles.windows": {
@@ -25,29 +25,29 @@ Instalar y configurar VSCode
       }
     }
 ```
-+  Su settings.json debería verse algo así (Ctrl-S para guardar el archivo): (foto)
++  Su settings.json debería verse algo así (Ctrl+S para guardar el archivo):
 ```
-    {
-      "workbench.startupEditor": "none",
-      "editor.minimap.enabled": false,
-      "editor.detectIndentation": false,
-      "security.workspace.trust.untrustedFiles": "open",
-      "explorer.confirmDragAndDrop": false,
-      "editor.fontSize": 16,
-      "editor.accessibilityPageSize": 12,
-      "editor.tabSize": 2,
-      "git.mergeEditor": false,
-      "workbench.iconTheme": "material-icon-theme",
-      "terminal.integrated.profiles.windows": {
-        "MSYS2 UCRT": {
+{
+    "workbench.startupEditor": "none",
+    "editor.minimap.enabled": false,
+    "editor.detectIndentation": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "explorer.confirmDragAndDrop": false,
+    "editor.fontSize": 16,
+    "editor.accessibilityPageSize": 12,
+    "editor.tabSize": 2,
+    "git.mergeEditor": false,
+    "workbench.iconTheme": "material-icon-theme",
+    "terminal.integrated.profiles.windows": {
+      "MSYS2 UCRT": {
           "path": "cmd.exe",
           "args": [
-            "/c",
-            "C:\\msys64\\msys2_shell.cmd -defterm -here -no-start -ucrt64"
+              "/c",
+              "C:\\msys64\\msys2_shell.cmd -defterm -here -no-start -ucrt64"
           ]
-        }
       }
     }
+}
 ```
 +  Abrir una terminal (foto)
 +  Debería aparecer la opción "MYSYS2 UCRT" (foto)
