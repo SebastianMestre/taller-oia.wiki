@@ -58,7 +58,7 @@
 Ejemplo de un setup para codear:
 +  Makefile: define compilador y banderas de compilación (flags) a usar
 ```
-CPPFLAGS = -std=c++20 -O0 -Wall -g
+CPPFLAGS = -std=c++17 -Wall -g
 CC = g++
 ```
 +  comp.sh: script que compila y devuelve las primeras N lineas de error, e.g.: `./comp.sh main 10`
