@@ -57,5 +57,19 @@
 
 Ejemplo de un setup para codear:
 +  Makefile: define compilar y banderas de compilación (flags) a usar
-+  comp.sh:  script que compila y devuelve las primeras N lineas de error, e.g.: "./comp.sh main 10"
-+  run.sh:   script que corre el ejecutable, usando un archivo como input, e.g.: "./run.sh: main input.txt"
+```
+CPPFLAGS = -std=c++20 -O0 -Wall -g
+CC = g++
+```
++  comp.sh: script que compila y devuelve las primeras N lineas de error, e.g.: `./comp.sh main 10`
+```
+rm -f $1
+clear
+make $1 2>&1 | head -$2
+```
++  run.sh: script que compila y corre el programa, usando un archivo como input, e.g.: `./run.sh: main input.txt`
+```
+rm -f $1
+clear
+make $1 && ./$1 < $2
+```
