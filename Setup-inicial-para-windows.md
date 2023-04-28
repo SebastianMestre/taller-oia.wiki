@@ -8,7 +8,7 @@
 +  Validar que se hayan instalado los programas corriendo "g++ --version", "gdb --version" y "make --version"
 ![2.png](https://user-images.githubusercontent.com/44166492/235025817-b22e6a67-41fa-44ff-9999-f09b46abbbb5.PNG)
 
-Instalar y configurar VSCode
+### Instalar y configurar VSCode
 +  Instalar Visual Studio Code corriendo el instalador disponible acá: https://code.visualstudio.com/
 +  Instalar la extensión de C/C++ de Microsoft (Ctrl-Shift+X abre el buscador de extensiones)
 ![4.png](https://user-images.githubusercontent.com/44166492/235027034-0f87d558-3c57-4016-bc86-ec148b7c0ef5.PNG)
@@ -49,7 +49,8 @@ Instalar y configurar VSCode
     }
 }
 ```
-+  Abrir una terminal (foto)
++  Abrir una terminal
+![5.png](https://user-images.githubusercontent.com/44166492/235028573-9bfca3b6-4d2b-4554-b8c9-1fd3d9c22b7d.png)
 +  Debería aparecer la opción "MYSYS2 UCRT" (foto)
 +  Voilá, deberían poder correr "g++ miprograma.cpp -o miprograma" y "./miprograma" para compilar y correr (foto)
 
