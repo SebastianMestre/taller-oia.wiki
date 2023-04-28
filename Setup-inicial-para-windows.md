@@ -1,3 +1,5 @@
+En las olimpíadas se asume acceso a un entorno basado un linux para programar. Con lo cual estaría bueno si se instalan una ditribución de linux (como Ubuntu, por ejemplo) en una computadora para familiarizarse. No obstante, siguiendo los pasos detallados abajo van a poder practicar en windows
+
 ###  Instalar programas para compilar y correr C++
 +  Instalar MYSYS2 corriendo el instalador disponible acá: https://www.msys2.org/
 +  Se crea una aplicación llamada "MYSYS2 UCRT64". Se puede encontrar escribiendo "UCRT64" en el menu de inicio
