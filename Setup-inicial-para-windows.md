@@ -53,7 +53,7 @@
 ![5.png](https://user-images.githubusercontent.com/44166492/235029595-96d4edb2-7b8b-4dad-a41f-f4f0e7c05ad2.png)
 +  Debería aparecer la opción "MYSYS2 UCRT"
 ![6.png](https://user-images.githubusercontent.com/44166492/235028863-e51a3a43-d12b-4cf0-8de6-06637356bf8c.png)
-+  Voilá, deberían poder correr "g++ miprograma.cpp -o miprograma" y "./miprograma" para compilar y correr (foto)
++  Voilá, deberían poder correr `g++ miprograma.cpp -o miprograma` y `./miprograma` para compilar y correr
 
 Ejemplo de un setup para codear:
 +  Makefile: define compilador y banderas de compilación (flags) a usar
