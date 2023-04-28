@@ -56,7 +56,7 @@
 +  Voilá, deberían poder correr "g++ miprograma.cpp -o miprograma" y "./miprograma" para compilar y correr (foto)
 
 Ejemplo de un setup para codear:
-+  Makefile: define compilar y banderas de compilación (flags) a usar
++  Makefile: define compilador y banderas de compilación (flags) a usar
 ```
 CPPFLAGS = -std=c++20 -O0 -Wall -g
 CC = g++
