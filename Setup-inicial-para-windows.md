@@ -67,7 +67,7 @@ rm -f $1
 clear
 make $1 2>&1 | head -$2
 ```
-+  run.sh: script que compila y corre el programa, usando un archivo como input, e.g.: `./run.sh: main input.txt`
++  run.sh: script que compila y corre el programa, usando un archivo como input, e.g.: `./run.sh main input.txt`
 ```
 rm -f $1
 clear
