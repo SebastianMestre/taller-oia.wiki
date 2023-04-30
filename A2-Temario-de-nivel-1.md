@@ -91,7 +91,7 @@ bool es_primo(int X) {
 }
 ```
 
-Se puede encontrar la justificacion de esto en el documento `primalidad.md`.
+Se puede encontrar la justificacion de esto en https://github.com/SebastianMestre/taller-oia/wiki/C2-Primalidad-en-O(raiz(N)).
 
 # Algoritmos con arreglos
 
