@@ -8,137 +8,7 @@ estas son las que más sirven en OIA.
 La complejidad asíntotica (o complejidad, a secas) es una forma de medir a grandes rasgos
 la eficiencia de un programa.
 
-Al usar complejidad para medir programas, los agrupamos en grupos, que llamamos "clases de
-complejidad".
-
-Estas son las ideas importantes de usar complejidad:
-
-- Hay un orden fijo entre las clases de complejidad
-- Si un programa está en una clase de complejidad menor que otro, casi seguro que el primero es más rápido.
-- Si sabemos la clase de complejidad de un programa, podemos estimar el tiempo de ejecución que tendrá al enviarlo para evaluación.
-
-Usando estas herramientas podemos darnos una idea de antemano, de qué complejidad
-tiene que tener la solución a un problema, y así descartamos muchas posibles ideas,
-sin tener que pensar en todos los detalles.
-
-La complejidad está dada por una expresión que representa la cantidad de operaciones que realiza un programa.
-
-Mas concretamente, expresamos la complejidad cómo una función de algún parámetro de la entrada. Por
-lo general, el tamaño del conjunto de datos, al que solemos llamar n. Para indicar complejidad
-escribimos la ley de la función entre paréntesis, siguiendo la letra 'O'. Por ejemplo: O(n)
-
-Ejemplos:
-
-La función de abajo tiene complejidad O(n), porque el bucle realiza n iteraciones.
-
-```c++
-int suma(int datos[], int n) {
-    int resultado = 0;
-    for (int i = 0; i < n; ++i)
-        resultado += datos[i];
-    return resultado;
-}
-```
-
-La función de abajo tiene complejidad O(n\*n), porque el bucle interno realiza n
-iteraciones, y se repite n veces, para un total de n\*n iteraciones.
-
-```c++
-int inversiones(int datos[], int n) {
-    int resultado = 0;
-    for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j)
-            if (i < j && datos[i] > datos[j])
-                resultado += 1;
-    return resultado;
-}
-```
-
-Es importante notar que a los fines de la complejidad, si un programa realiza n,
-2\*n, n+50, etc. operaciones, es todo lo mismo, y la complejidad es O(n).
-
-Lo mismo pasa si el programa realiza n operaciones rápidas (como sumar enteros),
-o n operaciones lentas (como calcular raices cuadradas): en ambos casos es O(n).
-
-Aparte, si un programa hace dos cosas con distintas complejidades, la complejidad
-del programa es la mas grande de esas dos
-
-Ejemplo:
-
-Este programa tiene complejidad O(n\*n)
-
-```c++
-int cosa_loca(int datos[], int n) {
-    int x1 = suma(datos, n);          // complejidad O(n)
-    int x2 = inversiones(datos, n);   // complejidad O(n*n)
-    return x1 + x2;
-}
-```
-
-Ejercicio: dar las complejidades de estas funciones
-
-```c++
-int f0(int n) {
-  int res = 0;
-  for (int i = 0; i < n; ++i)
-      res = res + i;
-  return res;
-}
-
-int f1(int n) {
-  int res = 0;
-  for (int i = 0; i < n; ++i)
-      res = res + sqrt(i);
-  return res;
-}
-
-int f2(int n) {
-  int res = 0;
-  for (int i = n-1; i >= 0; --i)
-      res = res + 50;
-  return res;
-}
-
-int f3(int n) {
-  int res = 0;
-  for (int i = 0; i < n; ++i)
-      for (int j = 0; j < n; ++j)
-          res = res + 1;
-  return res;
-}
-
-int f4(int n) {
-  int res = 0;
-  for (int i = 0; i < n; ++i)
-      for (int j = i; j < n; ++j)
-          res = res + 1;
-  return res;
-}
-
-int f5(int n) {
-  int res = 0;
-  for (int i = 0; i < n; ++i)
-      for (int j = 0; j < i; ++j)
-          res = res + 1;
-  return res;
-}
-
-// (*)
-int f6(int n) {
-  int res = 0;
-  for (int i = 1; i < n; i = i * 2)
-      res = res + 1;
-  return res;
-}
-
-// (*)
-int f7(int n) {
-  int res = 0;
-  for (int i = n; i > 0; i = i / 2)
-      res = res + 1;
-  return res;
-}
-```
+https://github.com/SebastianMestre/taller-oia/wiki/C1-Complejidad-asint%C3%B3tica
 
 ## Fuerza Bruta / Backtracking (Brute Force / Backtracking)
 
@@ -277,38 +147,16 @@ sort(vec.begin(), vec.end());
 
 ## Búsqueda Binaria (Binary Search)
 
-Una propiedad binaria (o un predicado, o una condición) es monótona si vale hasta cierto punto y luego deja de valer o viceversa.
-Por ejemplo P(n) = "n < 5"
-P es true hasta 4 y a partir de 5 vale false
+La búsqueda binaria es un principio que permite encontrar la mejor opcion entre miles de millones de posibilidades en muy poco tiempo. Esto se logra descartando la gran mayoria de estas opciones sin necesidad de considerarlas.
 
-La búsqueda binaria es un algoritmo para hallar dicho punto, llamado "la frontera" que en este ejemplo está entre 4 y 5
+Muchos problemas se pueden resolver completamente usando busqueda binaria o alguna de sus variaciones.
 
-La idea es comenzar con un valor donde sabes que P vale, y otro donde sabés que no vale. Probás un valor intermedio y vas actualizando los valores hasta hallarla:
-
-1. Consideramos un intervalo `[a, b)`, donde la condición no vale en `a`, y sí vale en `b`.
-2. Probamos si la propiedad vale en el punto medio entre `a` y `b`, que llamamos `m`.
-3. Si la propiedad vale, pasamos a considerar el intervalo `[a, m)`.
-4. Si no vale, pasamos a considerar el intervalo `[m, b)`.
-5. Repetimos esto mientras que la diferencia entre `a` y `b` sea mayor a 1.
-
-En otras palabras, la busqueda binaria sirve para contestar preguntas de la pinta:
-
-> ¿A partir de qué punto vale tal propiedad?
-
-Por ejemplo:
-
-> ¿Cuánto contrapeso necesita mi catapulta para alcanzar el castillo?
-> 
-> ¿A partir de qué posición me paso del elemento del array (ordenado) que estoy buscando? (como en un diccionario ordenado alfabéticamente)
-
-Este tipo de busqueda tiene complejidad O(log n) (donde n es la diferencia inicial
-entre a y b). En cambio, la busqueda lineal (ir probando cada valor, uno por uno)
-tiene complejidad O(n).
-
-Algunas formas comunes de aplicarla son:
-
-- Buscar elementos en un arreglo ordenado
-- Ver a partir de qué valor anda un greedy
-- Mas generalmente: convertir un problema a su versión de decisión
+https://github.com/SebastianMestre/taller-oia/wiki/C2-B%C3%BAsqueda-binaria
 
 ## Algoritmos Sobre Grafos
+
+A diferencia de otras técnicas que nos permiten encontrar soluciones eficientes a problemas, pero que ya se podían resolver de formas menos eficientes, los algoritmos de grafos nos dan la posibilidad de resolver problemas que no serían posibles de otra forma.
+
+Esto lo logran almacenacenando redes de información en nuestros programas, lo cual nos habilita a procesar datos relacionandolos con otros datos que existen en el programa. (Por ejemplo, un pais y sus paises limitrofes).
+
+https://github.com/SebastianMestre/taller-oia/wiki/C2-Teor%C3%ADa-de-grafos
