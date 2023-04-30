@@ -28,10 +28,9 @@ puntos se mantienen permanentemente.
 
 Tercero, los 100 puntos se obtienen resolviendo todas las subtareas.
 
-Para aclarar, estudiemos esta situación: Primero se envia una solución que obtiene
-15pts en la subtarea 1, y 0 en todas las demás. Después se envía una solucion que
-obtiene 15pts en la subtarea 2, y 0 en todas las demás. En este caso, al participante
-se le otorgan 30pts.
+Por ejemplo: Primero se envia una solución que obtiene 15pts en la subtarea 1, y 0 en
+todas las demás. Después se envía una solucion que obtiene 15pts en la subtarea 2, y 0
+en todas las demás. En este caso se obtiene un total de 30pts.
 
 # Estrategia
 
