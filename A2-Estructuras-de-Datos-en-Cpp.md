@@ -1,1 +1,0 @@
-Apunte: https://github.com/SebastianMestre/taller-oia/blob/master/Apuntes/EstructurasEnCpp.pdf
