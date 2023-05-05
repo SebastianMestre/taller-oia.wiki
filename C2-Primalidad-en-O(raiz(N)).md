@@ -79,7 +79,7 @@ Si conocés el tema de complejidad asintótica, podemos decir que la complejidad
 
 El peor caso ocurre cuando `X` es primo: en estos casos el bucle recorre desde dos hasta `X-1` sin encontrar ningún divisor, realizando `X-2` iteraciones en total.
 
-# Idea 2: Solo cosiderar divisores hasta la raiz cuadrada de `X`
+## Idea 2: Solo cosiderar divisores hasta la raiz cuadrada de `X`
 
 > ⚠️ Esta sección es muy pesada y necesita re-edición ⚠️
 
