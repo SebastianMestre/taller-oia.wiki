@@ -20,9 +20,7 @@ bool es_primo(int X) {
 
 # Explicacion larga
 
-### ¿Cómo se si un numero X es primo?
-
-Cuento cuantos divisores tiene. Si tiene exactamente 2, es primo.
+Para saber si un numero es primo, cuento cuantos divisores tiene. Si tiene exactamente 2, es primo.
 
 Para hacer esto, podemos iterar por todos los enteros desde `1` hasta `X`, y guardar en un contador cuantos de ellos son dividen a `X`.
 
@@ -35,40 +33,51 @@ bool es_primo(int X) {
 }
 ```
 
-### Observacion: uno divide a todos los numeros, y cada numero es su propio divisor
+Sin embargo, esta no es una forma muy eficiente de lograrlo. Si conocés de complejidad asintótica, podríamos decir que este algoritmo tiene complejidad `O(X)`. Veamos dos ideas que agilizan este proceso enormemente.
 
-Excepto en el caso especial del uno (que no es primo), esta observación nos dice que no hace falta chequear si un numero `X` es divisible por uno o por si mismo. Siempre podemos asumir que tiene al menos dos divisores, y buscar el resto de los divisores entre dos y `X-1`.
+## Idea 1: Cortar al encontrar un divisor entre dos y `X-1`
 
-```c++
-bool es_primo(int X) {
-    if (X == 1) return false;
-    int divisores = 2;
-    for (int k = 2; k <= X-1; ++k)
-        if (X % k == 0) divisores++;
-    return divisores == 2;
-}
+Estos son los primeros numeros naturales. Debajo de cada uno, tenemos `OO` si es primo y `--` si no lo es.
+
+```
+        X:  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+es primo?: -- OO OO -- OO -- OO -- -- -- OO -- OO -- -- -- OO -- OO --
 ```
 
-### Observacion: esta función solo devuelve `true` sii condición del if es siempre falsa
+Mirando la lista de primos es evidente que, exceptuando al dos, los numeros pares no son primos.
 
-Analizando el código, se ve que la unica dorma en que la condición del final sea verdadera es si nunca se incrementa la variable `divisores`.
+No solo eso sino que, exceptuando al tres mismo, los multiplos de tres tampoco son primos.
 
-Esto pasa exactamente, cuando la condición del bucle es siempre falsa.
+### ¿Qué está pasando acá?
 
-En otras palabras, en el momento que la condición del if es verdadera por primera vez, ya podemos saber que la función va a devolver `false`.
+Quizá habrás oído que todo numero es divisible por uno y por si mismo. Esto significa que todos los números tienen *al menos* dos divisores: uno y si mismos (excepto el uno, que es su propio y único divisor).
 
-Llevando esto a código, tenemos lo siguiente:
+Aparte, si un número es par (y mayor a dos), también va a tener al dos como divisor, por lo que tendrá *al menos* tres divisores, lo cual lo descalifica inmediatamente de ser número primo (acordate que los primos son los números que tienen **exactamente** dos divisores).
+
+Lo mismo pasa con los multiplos de tres: tienen al uno, al tres, y a si mismos como divisores, lo cual los descalifica de ser primos.
+
+### ¿Esto será algo propio del dos y el tres?
+
+Sin duda, te estarás preguntando si lo mismo pasa con numeros más grandes: ¿Será verdad que si un numero es multiplo de otro (distinto de uno), entonces el primero no es primo?
+
+En efecto, podemos aplicar la misma lógica que antes: Si tenemos un numero `X`, y otro numero `k`, donde `1 < k < X`, y aparte `X` es multiplo de `k`, entonces `X` va a tener *al menos* tres divisores: uno, `k`, y si mismo, `X`. Por lo tanto, `X` no va a ser primo.
+
+Esto nos lleva a una importante optimización para nuestro código: Apenas encontramos un divisor mayor a uno y menor a `X` podemos terminar la ejecución, respondiendo que `X` no es primo. Por el otro lado, si no existe un ejemplo de un `k` con esas características, entonces `X` es primo.
 
 ```c++
 bool es_primo(int X) {
     if (X == 1) return false;
-
-    for (int k = 2; k <= X-1; ++k)
+    for (int k = 2; k < X; ++k)
         if (X % k == 0) return false;
-
     return true;
 }
 ```
+
+Esto concluye la primera optimización. Si conocés el tema de complejidad asintótica, podemos decir que la complejidad en el peor caso es `O(X)`, pero la complejidad promedio pasa a ser `O(X/ln(X))`. En la práctica, la función es unas 10 veces más rápida que antes.
+
+# Idea 2: Solo cosiderar divisores hasta la raiz cuadrada de `X`
+
+> ⚠️ Esta sección es muy pesada y necesita re-edición ⚠️
 
 ### Observación: No hace falta verificar numeros mayores a X/2
 
