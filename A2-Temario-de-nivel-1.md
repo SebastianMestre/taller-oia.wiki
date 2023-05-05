@@ -1,11 +1,3 @@
-# Nivel 1
-
-Este documento contiene explicaciones de todos los temas de nivel 1
-
-> Por el momento está incompleto, se aceptan contribuciones
-
-# Temario
-
 ## Matemática
 
 - Enteros, operaciones aritmeticas, comparacion
@@ -42,7 +34,7 @@ Este documento contiene explicaciones de todos los temas de nivel 1
 ### Algoritmos con enteros
 
 - Cambio de base
-- Test de primalidad (buscar divisores hasta la raiz)
+- Test de primalidad (buscar divisores hasta la raiz) https://github.com/SebastianMestre/taller-oia/wiki/C2-Primalidad-en-O(raiz(N))
 - Factorizacion (buscando divisores)
 
 ### Manipulacion de arreglos
@@ -67,46 +59,3 @@ Este documento contiene explicaciones de todos los temas de nivel 1
 - Realizar operaciones con n ́umeros y escribir sus resultados
 - Procesar un texto identificando cadenas que contienen ciertas subcadenas definidas
 - Procesar un texto identificando o corrigiendo palabras de acuerdo a un criterio definido (identificar palindromos, mayusculas/minusculas, letras prohibidas, etc)
-
-# Introduccion
-
-# Algoritmos con enteros
-
-## Test de primalidad
-
-Para saber si un numero `X` es primo, contamos cuantos divisores tiene. Si tiene exactamente 2, es primo. Para hacer esto, podemos iterar por todos los enteros desde `1` hasta `X`, y guardar en un contador cuantos de ellos son dividen a `X`.
-
-Como `1` y `X` siempre son divisores de `X` (para cualquier `X`), podemos ahorrar un poco de tiempo comenzando la iteracion en `2`, y deteniendonos en `X-1`. Entonces, un numero es primo si es distinto de 1 y el contador termina en 0. Para mejorar un poco esa idea, podemos cortar apenas encontramos un divisor.
-
-Se puede mejorar aun más cortando la iteración al llegar a `raiz(X)`. Juntando estas ideas, se puede llegar a esta implementacion.
-
-```c++
-bool es_primo(int X) {
-    if (X == 1) return false;
-
-    for (int k = 2; k*k <= X; ++k)
-        if (X % k == 0) return false;
-
-    return true;
-}
-```
-
-Se puede encontrar la justificacion de esto en https://github.com/SebastianMestre/taller-oia/wiki/C2-Primalidad-en-O(raiz(N)).
-
-# Algoritmos con arreglos
-
-## Inversion
-
-Invertir un arreglo es reordenar sus elementos de atras para adelante
-
-podemos lograr esto con un algoritmo de dos punteros....
-
-## Rotacion
-
-## Busqueda lineal
-
-## Reducciones
-
-## Sumas parciales
-
-# Algoritmos con cadenas
