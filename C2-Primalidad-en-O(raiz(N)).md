@@ -40,7 +40,7 @@ bool es_primo(int X) {
 
 Algo interesante para observar es lo siguiente:
 
-Si `p` fuera un divisor de `X` y fuera mayor a `X/2` y menor a `X`, tendriamos que `X/p` es un divisor de `X`, menor a `2` y mayor a `1`.
+Si `p` fuera un divisor de `X` que es mayor a `X/2` y menor a `X` (osea `X/2 < p < X`), tendriamos que `X/p` es un divisor de `X`, menor a `2` y mayor a `1` (osea `1 < X/p < 2`).
 
 Pero si `X/p` fuera menor a `2` y menor a `1`, no sería un numero entero, por lo que `p` no sería un divisor de `X`.
 
