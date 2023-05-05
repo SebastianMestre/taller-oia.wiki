@@ -1,4 +1,21 @@
-# Primalidad
+Para saber si un numero `X` es primo, contamos cuantos divisores tiene. Si tiene exactamente 2, es primo. Para hacer esto, podemos iterar por todos los enteros desde `1` hasta `X`, y guardar en un contador cuantos de ellos son dividen a `X`.
+
+Como `1` y `X` siempre son divisores de `X` (para cualquier `X`), podemos ahorrar un poco de tiempo comenzando la iteracion en `2`, y deteniendonos en `X-1`. Entonces, un numero es primo si es distinto de 1 y el contador termina en 0. Para mejorar un poco esa idea, podemos cortar apenas encontramos un divisor.
+
+Se puede mejorar aun más cortando la iteración al llegar a `raiz(X)`. Juntando estas ideas, se puede llegar a esta implementacion.
+
+```c++
+bool es_primo(int X) {
+    if (X == 1) return false;
+
+    for (int k = 2; k*k <= X; ++k)
+        if (X % k == 0) return false;
+
+    return true;
+}
+```
+
+# Explicacion larga
 
 ### ¿Cómo se si un numero X es primo?
 
