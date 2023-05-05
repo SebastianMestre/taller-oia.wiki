@@ -26,12 +26,14 @@ Cuento cuantos divisores tiene. Si tiene exactamente 2, es primo.
 
 Para hacer esto, podemos iterar por todos los enteros desde `1` hasta `X`, y guardar en un contador cuantos de ellos son dividen a `X`.
 
+```c++
 bool es_primo(int X) {
     int divisores = 0;
     for (int k = 1; k <= X; ++k)
         if (X % k == 0) divisores++;
     return divisores == 2;
 }
+```
 
 ### Observacion: uno divide a todos los numeros, y cada numero es su propio divisor
 
