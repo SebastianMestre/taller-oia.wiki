@@ -37,7 +37,8 @@ vector<int> grafo[MAXN];
 grafo[u].push_back(v);
 
 // borrar arista (u->v) -- O(grado de u)
-// haciendo un for sobre grafo[u]
+grafo[u].erase(find(grafo[u].begin(), grafo[u].end(), v));
+// alternativamente, haciendo un for sobre grafo[u]
 
 // visitar vecinos de u  --  O(grado de u)
 for (int v : grafo[u])
@@ -89,7 +90,8 @@ vector<arista> grafo;
 grafo.push_back({u, v});
 
 // borrar arista (u->v) -- O(M)
-// haciendo un for sobre grafo
+grafo.erase(find(grafo.begin(), grafo.end(), arista{u,v}));
+// alternativamente, haciendo un for sobre grafo
 
 // visitar vecinos de u  --  O(M)
 for (arista e : grafo)
